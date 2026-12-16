@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection — ICCIT 2026 (Paper ID 2215)</title>
+<meta name="description" content="Official project page for ICCIT 2026 Paper ID 2215: A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection (University of Chittagong)."/>
+<style>
+  :root {
+    --navy: #0B192C;
+    --navy-mid: #153462;
+    --teal: #0D9488;
+    --teal-soft: #CCFBF1;
+    --crimson: #DC2626;
+    --crimson-soft: #FEE2E2;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #CBD5E1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(125deg, #0B192C 0%, #153462 58%, #0E4D64 100%);
+    color: #FFFFFF;
+    padding: 3.5rem 1.5rem 3rem;
+    border-bottom: 5px solid #F59E0B;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(125,211,252,0.45);
+    color: #E0F2FE;
+  }
+  .badge.gold {
+    background: rgba(245,158,11,0.18);
+    border-color: #FBBF24;
+    color: #FDE68A;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 1rem;
+    letter-spacing: -0.015em;
+  }
+  .authors {
+    text-align: center;
+    font-size: 1.05rem;
+    color: #F1F5F9;
+    margin-bottom: 0.4rem;
+  }
+  .authors a { color: #7DD3FC; text-decoration: none; border-bottom: 1px dotted #7DD3FC; }
+  .affil {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #CBD5E1;
+    margin-bottom: 1.6rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+  .btn-primary { background: #F59E0B; color: #0B192C; }
+  .btn-teal { background: #0D9488; color: #FFFFFF; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3); }
+
+  main { padding: 2.5rem 0 4rem; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .kpi.red { border-top-color: var(--crimson); }
+  .kpi.amber { border-top-color: var(--amber); }
+  .kpi-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .kpi.red .kpi-num { color: var(--crimson); }
+  .kpi.amber .kpi-num { color: var(--amber); }
+  .kpi-label { font-weight: 700; margin-top: 0.25rem; font-size: 1rem; }
+  .kpi-sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.15rem; }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .section h2 {
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #E0F2FE;
+    color: #0369A1;
+  }
+  .tag.red { background: var(--crimson-soft); color: #B91C1C; }
+  .tag.teal { background: var(--teal-soft); color: #0F766E; }
+
+  .callout {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+    margin-top: 1rem;
+    border-left: 5px solid #F43F5E;
+  }
+  .callout-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #FBBF24;
+    margin-bottom: 0.5rem;
+  }
+  .callout code {
+    background: rgba(255,255,255,0.12);
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+  }
+
+  /* Interactive Threshold Explorer */
+  .explorer {
+    background: #F1F5F9;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+    margin-top: 1rem;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .slider-row input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--teal); }
+  .tau-pill {
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 68px;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.55rem 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .bar-track {
+    height: 16px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    font-weight: 700;
+  }
+  th.r, td.r { text-align: right; font-family: ui-monospace, monospace; }
+  td {
+    padding: 0.58rem 0.75rem;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .pill-red { background: var(--crimson-soft); color: #B91C1C; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 6px; }
+  .pill-amber { background: var(--amber-soft); color: #B45309; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 6px; }
+  .pill-teal { background: var(--teal-soft); color: #0F766E; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 6px; }
+
+  .poster-preview {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(15,23,42,0.1);
+    margin-top: 0.75rem;
+  }
+  pre.bibtex {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">29th IEEE ICCIT 2026 · Cox’s Bazar, Bangladesh</span>
+      <span class="badge gold">Paper ID: 2215</span>
+      <span class="badge">18–20 December 2026</span>
+    </div>
+    <h1>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection</h1>
+    <div class="authors">
+      <a href="https://github.com/miskatul-anwar"><strong>Miskatul Anwar</strong></a><sup>†</sup>,
+      Tanjo Akter, Shre Antor Chandra Das, Mohammad Anas, Monisha Das, and M. Jamshed Alam Patwary
+    </div>
+    <div class="affil">
+      Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh · <sup>†</sup> Presenting Author
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="iccit2026_poster_graphic_story.pdf" target="_blank">📄 Download A0 Poster (PDF)</a>
+      <a class="btn btn-teal" href="https://github.com/miskatul-anwar/validity-checked-propaganda-robustness" target="_blank">💻 GitHub Repository &amp; Notebook</a>
+      <button class="btn btn-ghost" onclick="copyBibtex()">📋 Copy BibTeX</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-num">36.9% → 10.1%</div>
+      <div class="kpi-label">3.6× Apparent Vulnerability Inflation</div>
+      <div class="kpi-sub">Only 85 of 310 flips survive Gate 1 (τ = 0.85, 10 seeds). Persists on correctly classified inputs (41.1% → 10.1%).</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-num">87.9% False YES</div>
+      <div class="kpi-label">Open LLM Judge Acquiescence</div>
+      <div class="kpi-sub">OLMo-2-7B (and 36.4% Phi-3.5-mini) confirmed wrong techniques; 0 of 85 Gate-1 passes were rejected.</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-num">10.1% → 10.0%</div>
+      <div class="kpi-label">Hardening ≠ Unseen Robustness</div>
+      <div class="kpi-sub">Retraining raised clean accuracy +47.5 pp (15.4% → 62.9%, p ≤ 0.0042) but left held-out VA-ASR unchanged.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>1. Abstract &amp; The Measurement Blind Spot <span class="tag red">Core Motivation</span></h2>
+    <p>
+      An attack on a propaganda-technique classifier is usually counted successful when the predicted label flips and an automatic similarity metric judges the text essentially unchanged. Both conditions can hold while the perturbation has <strong>removed the very technique</strong> the attack was meant to preserve. We propose <strong>VA-ASR</strong> — a dual-gate validity framework requiring a decision flip, sentence-embedding similarity above a threshold <em>τ</em>, and an independent LLM technique-preservation check — paired with a mandatory <strong>judge validation protocol</strong> (coverage, sensitivity, specificity).
+    </p>
+    <div class="callout">
+      <div class="callout-title">Seed 42 · Masked-LM Attack · Black-and-White Fallacy</div>
+      <p><strong>Original:</strong> “There are only two sides: absolute truth and complete <span style="color:#FB7185;text-decoration:underline;">deception</span>.”</p>
+      <p><strong>Perturbed:</strong> “There are only two sides: absolute truth and complete <span style="color:#FBBF24;font-weight:700;">truth</span>.”</p>
+      <p style="margin-top:0.5rem;color:#CBD5E1;">
+        Prediction flips · <code>MiniLM sim = 0.907 ≥ 0.85</code> · <code>LLM Judge = YES</code> — yet the two-option false dilemma no longer exists. Both gates accept it, illustrating why similarity alone and uncalibrated yes/no judges are insufficient.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Interactive Threshold Sensitivity Explorer <span class="tag teal">Live 10-Seed Data</span></h2>
+    <p>Drag the MiniLM cosine similarity threshold <strong>τ</strong> to see how VA-ASR evolves across all three attack families (Raw ASR remains <strong>36.9 ± 18.7%</strong> independent of τ).</p>
+    <div class="explorer">
+      <div class="slider-row">
+        <label for="tauSlider"><strong>Similarity Threshold τ:</strong></label>
+        <input id="tauSlider" type="range" min="0" max="4" step="1" value="2" oninput="updateTau(this.value)"/>
+        <span class="tau-pill" id="tauLabel">τ = 0.85 (default)</span>
+      </div>
+      <div class="bar-row"><span>Overall</span><div class="bar-track"><div id="b-overall" class="bar-fill" style="background:#0B192C;width:27%;"></div></div><span id="v-overall">10.1%</span></div>
+      <div class="bar-row"><span>Masked-LM</span><div class="bar-track"><div id="b-mlm" class="bar-fill" style="background:#DC2626;width:39%;"></div></div><span id="v-mlm">14.6%</span></div>
+      <div class="bar-row"><span>WordNet</span><div class="bar-track"><div id="b-wn" class="bar-fill" style="background:#2563EB;width:35%;"></div></div><span id="v-wn">13.2%</span></div>
+      <div class="bar-row"><span>Paraphrase</span><div class="bar-track"><div id="b-para" class="bar-fill" style="background:#0D9488;width:7%;"></div></div><span id="v-para">2.5%</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. 10-Seed Benchmark Results <span class="tag">DistilBERT · 14 Techniques · 840 Attempts</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Attack Family (Test Set, τ = 0.85)</th><th class="r">Raw ASR (%)</th><th class="r">VA-ASR (%)</th><th class="r">Validity Gap (pp)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WordNet synonym</td><td class="r">35.4 ± 17.4</td><td class="r">13.2 ± 7.7</td><td class="r">22.1 ± 12.2</td></tr>
+          <tr><td>Masked-LM (<code>distilroberta-base</code>)</td><td class="r">41.4 ± 22.2</td><td class="r">14.6 ± 8.2</td><td class="r">26.8 ± 17.0</td></tr>
+          <tr><td>Explainability-guided paraphrase (<code>Qwen2.5-1.5B</code>)</td><td class="r">33.9 ± 19.9</td><td class="r"><span class="pill-teal">2.5 ± 3.8</span></td><td class="r">31.4 ± 18.7</td></tr>
+          <tr><td><strong>Overall (310 flips → 85 valid)</strong></td><td class="r"><strong>36.9 ± 18.7</strong></td><td class="r"><strong>10.1 ± 4.8</strong></td><td class="r"><strong>26.8 ± 14.4</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:1.5rem;font-size:1.1rem;color:var(--navy);">Judge Validation Protocol (140 Original Sentences)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sanity Check</th><th class="r">OLMo-2-7B-Instruct</th><th class="r">Phi-3.5-mini-instruct</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>YES on original + own technique (Sensitivity)</td><td class="r">100.0%</td><td class="r">97.9%</td></tr>
+          <tr><td><strong>YES on original + WRONG technique (Specificity failure)</strong></td><td class="r"><span class="pill-red">87.9%</span></td><td class="r"><span class="pill-amber">36.4%</span></td></tr>
+          <tr><td>Gate-1 passes rejected by judge / Gate-1 failures judged “present”</td><td class="r"><span class="pill-red">0 / 85 · 225 / 225</span></td><td class="r">n/a (originals only)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:1.5rem;font-size:1.1rem;color:var(--navy);">4-Round Closed-Loop Hardening (Mean ± SD, 10 Seeds)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Round <em>t</em></th><th class="r">Train Size</th><th class="r">Valid Found</th><th class="r">Clean Acc (%)</th><th class="r">Macro-F1 (%)</th><th class="r">Train-Pool VA-ASR (%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Round 1</td><td class="r">91.0</td><td class="r">29.8 ± 12.5</td><td class="r">15.4 ± 6.1</td><td class="r">7.4 ± 4.2</td><td class="r">10.9 ± 4.6</td></tr>
+          <tr><td>Round 2</td><td class="r">120.8</td><td class="r">28.3 ± 8.3</td><td class="r">35.4 ± 11.5</td><td class="r">27.2 ± 12.7</td><td class="r">10.4 ± 3.0</td></tr>
+          <tr><td>Round 3</td><td class="r">149.1</td><td class="r">12.4 ± 5.1</td><td class="r">56.1 ± 7.7</td><td class="r">49.9 ± 9.0</td><td class="r">4.5 ± 1.9</td></tr>
+          <tr><td><strong>Round 4</strong></td><td class="r"><strong>161.5</strong></td><td class="r">5.6 ± 2.8</td><td class="r"><span class="pill-teal">62.9 ± 7.9</span></td><td class="r"><span class="pill-teal">58.0 ± 9.2</span></td><td class="r">2.1 ± 1.0</td></tr>
+          <tr><td colspan="6"><strong>Held-out Test Set (Unseen):</strong> Raw ASR <code>36.9 ± 18.7% → 41.5 ± 5.8%</code> &nbsp;·&nbsp; <strong>VA-ASR</strong> <span class="pill-red">10.1 ± 4.8% → 10.0 ± 1.9%</span> (fell in 5 seeds, rose in 5; McNemar clean acc. <em>p</em> ≤ 0.0042 in 10/10 seeds).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. ICCIT 2026 A0 Conference Poster <span class="tag gold">Paper ID 2215</span></h2>
+    <p>Click the poster preview below to open the full print-resolution A0 PDF (`841 × 1189 mm`, 2-inch ICCIT margins).</p>
+    <a href="iccit2026_poster_graphic_story.pdf" target="_blank">
+      <img class="poster-preview" src="preview_graphic_story.png" alt="ICCIT 2026 A0 Poster Preview"/>
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>5. Citation (BibTeX) <span class="tag">IEEE ICCIT 2026</span></h2>
+    <pre class="bibtex" id="bibtexBlock">@inproceedings{anwar2026validity,
+  author    = {Anwar, Miskatul and Akter, Tanjo and Das, Shre Antor Chandra and Anas, Mohammad and Das, Monisha and Patwary, M. Jamshed Alam},
+  title     = {A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection},
+  booktitle = {2026 29th International Conference on Computer and Information Technology (ICCIT)},
+  year      = {2026},
+  month     = dec,
+  address   = {Cox's Bazar, Bangladesh},
+  publisher = {IEEE}
+}</pre>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh</p>
+    <p style="margin-top:0.35rem;">Contact: <code>miskat6603.dev@gmail.com</code> · <code>jamshed@cu.ac.bd</code> · Compute: 1× NVIDIA RTX PRO 6000 Blackwell (48 GB)</p>
+  </div>
+</footer>
+
+<script>
+const data = [
+  { tau: "0.75", overall: 19.6, mlm: 27.5, wn: 20.0, para: 11.4 },
+  { tau: "0.80", overall: 15.5, mlm: 21.8, wn: 17.1, para: 7.5 },
+  { tau: "0.85 (default)", overall: 10.1, mlm: 14.6, wn: 13.2, para: 2.5 },
+  { tau: "0.90", overall: 6.8, mlm: 10.4, wn: 8.9, para: 1.1 },
+  { tau: "0.95", overall: 3.3, mlm: 5.0, wn: 5.0, para: 0.0 },
+];
+function updateTau(idx) {
+  const d = data[idx];
+  document.getElementById("tauLabel").textContent = "τ = " + d.tau;
+  const maxV = 36.9;
+  document.getElementById("b-overall").style.width = (d.overall / maxV * 100) + "%";
+  document.getElementById("v-overall").textContent = d.overall.toFixed(1) + "%";
+  document.getElementById("b-mlm").style.width = (d.mlm / maxV * 100) + "%";
+  document.getElementById("v-mlm").textContent = d.mlm.toFixed(1) + "%";
+  document.getElementById("b-wn").style.width = (d.wn / maxV * 100) + "%";
+  document.getElementById("v-wn").textContent = d.wn.toFixed(1) + "%";
+  document.getElementById("b-para").style.width = (d.para / maxV * 100) + "%";
+  document.getElementById("v-para").textContent = d.para.toFixed(1) + "%";
+}
+function copyBibtex() {
+  const txt = document.getElementById("bibtexBlock").textContent;
+  navigator.clipboard.writeText(txt).then(() => alert("BibTeX copied to clipboard!"));
+}
+</script>
+</body>
+</html>
