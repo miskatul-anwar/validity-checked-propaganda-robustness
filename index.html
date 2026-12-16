@@ -3,664 +3,468 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection — ICCIT 2026</title>
-<meta name="description" content="ICCIT 2026 Paper ID 2215: Interactive forensic dossier, 10-seed benchmark ledger, A0 graphic-story poster, and notebook from University of Chittagong."/>
+<title>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection — ICCIT 2026 (Paper ID 2215)</title>
+<meta name="description" content="ICCIT 2026 Paper ID 2215: A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection (University of Chittagong)."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --paper: #FAF9F6;
-    --surface: #FFFFFF;
-    --ink: #14181F;
-    --muted: #525B68;
-    --rule: #D6D3CB;
-    --navy: #0D213D;
-    --verdigris: #0F766E;
-    --verdigris-tint: #E6F4F1;
-    --redline: #B91C1C;
-    --redline-tint: #FDECEC;
-    --ochre: #B45309;
-    --ochre-tint: #FEF3C7;
+    --paper: #FFFFFF;
+    --ink: #16181D;
+    --muted: #5A606B;
+    --rule: #B9BCC2;
+    --faint: #E6E8EC;
+    --red: #B3261E;
+    --blue: #1F4E79;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16.5px;
-    line-height: 1.62;
+    font-family: "Source Sans 3", "Fira Sans", -apple-system, sans-serif;
+    font-size: 17.5px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--navy); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: 2px solid var(--verdigris);
-    outline-offset: 3px;
+  a {
+    color: var(--blue);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-  .wrap {
-    max-width: 1120px;
+  .col {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .wide {
+    max-width: 1020px;
     margin: 0 auto;
     padding: 0 1.5rem;
   }
 
-  /* ===== TOP PUBLICATION BAR ===== */
-  .masthead {
-    border-bottom: 1px solid var(--rule);
-    padding: 1rem 0;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .masthead-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .masthead strong { color: var(--ink); font-weight: 600; }
-  .paper-tag {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--navy);
-    border: 1px solid var(--navy);
-    padding: 0.2rem 0.6rem;
-    border-radius: 3px;
-  }
-
-  /* ===== HERO: ASYMMETRIC EDITORIAL + LIVE FORENSIC SPECIMEN ===== */
-  .hero {
-    padding: 3.2rem 0 3rem;
+  /* ===== ARTICLE HEADER (NO BANNER, NO CHIPS, NO SHADOWS) ===== */
+  header {
+    padding: 3.5rem 0 2.25rem;
     border-bottom: 2px solid var(--ink);
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.95fr;
-    gap: 3rem;
-    align-items: start;
+  .venue {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
   }
-  @media (max-width: 880px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-  }
+  .venue strong { color: var(--ink); font-weight: 600; }
   h1 {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: clamp(2.15rem, 4.1vw, 3.25rem);
+    font-family: "Source Serif 4", "STIX Two Text", Georgia, serif;
+    font-size: clamp(2.1rem, 4.4vw, 3.15rem);
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
     color: var(--ink);
     margin-bottom: 1.15rem;
-  }
-  .lead {
-    font-size: 1.08rem;
-    color: #2B3340;
-    max-width: 58ch;
-    margin-bottom: 1.25rem;
+    text-wrap: balance;
   }
   .authors {
-    font-size: 0.96rem;
+    font-size: 1.05rem;
     color: var(--ink);
     margin-bottom: 0.25rem;
   }
-  .authors a { font-weight: 600; text-decoration-color: var(--verdigris); }
+  .presenting { text-decoration: underline; text-underline-offset: 3px; }
   .affil {
-    font-size: 0.9rem;
+    font-size: 0.93rem;
     color: var(--muted);
-    margin-bottom: 1.6rem;
+    margin-bottom: 1.4rem;
   }
-  .actions {
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.65rem 1.15rem;
-    font-family: inherit;
-    font-size: 0.92rem;
+    gap: 1.25rem;
+    font-size: 0.96rem;
     font-weight: 600;
-    text-decoration: none;
-    border-radius: 4px;
-    cursor: pointer;
-    border: 1px solid var(--navy);
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .btn-solid { background: var(--navy); color: #FFFFFF; }
-  .btn-solid:hover { background: #16345E; }
-  .btn-outline { background: transparent; color: var(--navy); }
-  .btn-outline:hover { background: #ECEAE4; }
-
-  /* ===== SIGNATURE INTERACTIVE ELEMENT: FORENSIC SPECIMEN BENCH ===== */
-  .bench {
-    background: #0F172A;
-    color: #F8FAFC;
-    border-radius: 6px;
-    border: 1px solid #1E293B;
-    overflow: hidden;
-  }
-  .bench-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.7rem 1rem;
-    background: #17233B;
-    border-bottom: 1px solid #263452;
-    font-size: 0.84rem;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .bench-tabs {
-    display: flex;
-    gap: 0.35rem;
-  }
-  .bench-tab {
-    background: transparent;
-    border: 1px solid #334155;
-    color: #CBD5E1;
-    padding: 0.25rem 0.6rem;
-    border-radius: 3px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .bench-tab.active {
-    background: #0F766E;
-    border-color: #14B8A6;
-    color: #FFFFFF;
-  }
-  .bench-body {
-    padding: 1.2rem 1.25rem;
-  }
-  .specimen-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-    font-size: 0.85rem;
-    color: #94A3B8;
-  }
-  .toggle-pill {
-    display: inline-flex;
-    background: #1E293B;
-    border-radius: 4px;
-    padding: 2px;
-    border: 1px solid #334155;
-  }
-  .toggle-pill button {
-    background: transparent;
-    border: none;
-    color: #94A3B8;
-    padding: 0.25rem 0.65rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border-radius: 3px;
-    cursor: pointer;
-  }
-  .toggle-pill button.on {
-    background: #F59E0B;
-    color: #0F172A;
-  }
-  .specimen-quote {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 1.38rem;
-    line-height: 1.42;
-    color: #FFFFFF;
-    padding: 0.9rem 1rem;
-    background: #172033;
-    border-left: 3px solid #38BDF8;
-    border-radius: 0 4px 4px 0;
-    margin-bottom: 1rem;
-  }
-  .diff-del {
-    color: #FDA4AF;
-    text-decoration: line-through;
-    text-decoration-color: #F43F5E;
-  }
-  .diff-add {
-    background: rgba(245, 158, 11, 0.22);
-    color: #FDE047;
-    padding: 0.05rem 0.3rem;
-    border-radius: 3px;
-  }
-  .meter-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
-    margin-bottom: 0.9rem;
-  }
-  .meter {
-    background: #172033;
-    border: 1px solid #263452;
-    border-radius: 4px;
-    padding: 0.55rem 0.65rem;
-  }
-  .meter-k { font-size: 0.74rem; color: #94A3B8; }
-  .meter-v {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-top: 0.15rem;
-  }
-  .v-teal { color: #5EEAD4; }
-  .v-red { color: #FCA5A5; }
-  .v-amber { color: #FDE047; }
-  .verdict-line {
-    font-size: 0.88rem;
-    color: #E2E8F0;
-    border-top: 1px solid #263452;
-    padding-top: 0.7rem;
   }
 
-  /* ===== FINDINGS LEDGER (NO SAAS CARDS) ===== */
-  .ledger {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 2.5rem 0;
     border-bottom: 1px solid var(--rule);
   }
-  @media (max-width: 780px) {
-    .ledger { grid-template-columns: 1fr; }
-  }
-  .ledger-cell {
-    padding: 2rem 1.5rem 2rem 0;
-    border-right: 1px solid var(--rule);
-  }
-  .ledger-cell:not(:first-child) { padding-left: 1.5rem; }
-  .ledger-cell:last-child { border-right: none; padding-right: 0; }
-  @media (max-width: 780px) {
-    .ledger-cell { border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem 0 !important; }
-    .ledger-cell:last-child { border-bottom: none; }
-  }
-  .ledger-num {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 2.55rem;
-    font-weight: 600;
-    line-height: 1.05;
-    color: var(--navy);
-    margin-bottom: 0.45rem;
-  }
-  .ledger-num.red { color: var(--redline); }
-  .ledger-num.teal { color: var(--verdigris); }
-  .ledger-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
-  .ledger-copy { font-size: 0.92rem; color: var(--muted); }
-
-  /* ===== CONTENT BANDS ===== */
-  .band {
-    padding: 3.2rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .band h2 {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 1.95rem;
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: "Source Serif 4", "STIX Two Text", Georgia, serif;
+    font-size: 1.65rem;
     font-weight: 600;
     line-height: 1.2;
+    margin-bottom: 0.9rem;
     color: var(--ink);
-    margin-bottom: 0.6rem;
   }
-  .band-intro {
+  h3 {
+    font-family: "Source Serif 4", "STIX Two Text", Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 2rem 0 0.5rem;
+    color: var(--ink);
+  }
+  p { margin-bottom: 0.95rem; }
+  p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  .red { color: var(--red); }
+  .blue { color: var(--blue); }
+
+  /* ===== SIGNATURE: THE MARKED PROOF (ALL 3 SEED-42 CASES STACKED) ===== */
+  .proof-hero {
+    font-family: "Source Serif 4", "STIX Two Text", Georgia, serif;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0.5rem 0 0.75rem;
+  }
+  del {
+    color: var(--red);
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--red);
+  }
+  .caret {
+    color: var(--red);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 700;
+    margin: 0 0.08em 0 0.14em;
+    vertical-align: -0.1em;
+  }
+  ins {
+    text-decoration: none;
+    color: var(--red);
+    font-weight: 600;
+    border-bottom: 2px solid var(--red);
+  }
+  .proof-meta {
+    font-family: "IBM Plex Mono", "Fira Mono", monospace;
+    font-size: 0.84rem;
     color: var(--muted);
-    max-width: 68ch;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .case-list {
+    border-top: 1px solid var(--faint);
+    margin-top: 1.25rem;
+  }
+  .case-item {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--faint);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.25rem;
+    align-items: baseline;
+  }
+  @media (max-width: 680px) {
+    .case-item { grid-template-columns: 1fr; gap: 0.35rem; }
+  }
+  .case-sent {
+    font-family: "Source Serif 4", "STIX Two Text", Georgia, serif;
+    font-size: 1.08rem;
+  }
+  .case-note {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.4;
   }
 
-  /* ===== ILLUSTRATED GRAPHIC STORY DIPTYCH ===== */
-  .story-grid {
+  /* ===== NUMBERED FINDINGS ===== */
+  ol.findings {
+    padding-left: 1.35rem;
+    margin-top: 0.5rem;
+  }
+  ol.findings li {
+    margin-bottom: 0.85rem;
+    padding-left: 0.3rem;
+  }
+  ol.findings strong { color: var(--ink); }
+
+  /* ===== PLATES ===== */
+  .plates {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
+    margin-top: 1.25rem;
   }
-  @media (max-width: 820px) {
-    .story-grid { grid-template-columns: 1fr; }
+  @media (max-width: 780px) {
+    .plates { grid-template-columns: 1fr; }
   }
-  .story-fig {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .story-fig img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  figure { margin: 0; }
+  figure img {
     display: block;
-    background: #0B192C;
-  }
-  .story-cap {
-    padding: 1.1rem 1.25rem;
-  }
-  .story-cap h3 {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-  }
-  .story-cap p { font-size: 0.93rem; color: var(--muted); }
-
-  /* ===== THRESHOLD LAB ===== */
-  .lab-box {
-    background: var(--surface);
+    width: 100%;
+    height: auto;
     border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 1.5rem 1.75rem;
   }
-  .lab-controls {
+  figcaption {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.55rem;
+    line-height: 1.45;
+  }
+  figcaption strong { color: var(--ink); }
+
+  /* ===== QUIET THRESHOLD CONTROL ===== */
+  .tau-control {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.35rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .lab-controls input[type="range"] {
-    flex: 1;
-    min-width: 220px;
-    accent-color: var(--navy);
-  }
-  .tau-readout {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 700;
-    font-size: 0.95rem;
-    background: var(--navy);
-    color: #FFFFFF;
-    padding: 0.35rem 0.8rem;
-    border-radius: 4px;
-  }
-  .ratio-note {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.88rem;
-    color: var(--redline);
-    font-weight: 600;
-  }
-  .bar-line {
-    display: grid;
-    grid-template-columns: 145px 1fr 72px;
-    align-items: center;
     gap: 1rem;
-    margin: 0.7rem 0;
+    flex-wrap: wrap;
+    margin: 1rem 0 1.25rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--faint);
+    border-bottom: 1px solid var(--faint);
+  }
+  .tau-control input[type="range"] {
+    flex: 1;
+    min-width: 180px;
+    accent-color: var(--blue);
+  }
+  .tau-control output {
+    font-family: "IBM Plex Mono", "Fira Mono", monospace;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 58px;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.5rem 0;
     font-size: 0.94rem;
   }
   .bar-track {
-    height: 14px;
-    background: #ECEAE4;
-    border-radius: 2px;
-    overflow: hidden;
+    height: 10px;
+    background: var(--faint);
   }
   .bar-fill {
     height: 100%;
-    transition: width 0.2s ease;
+    background: var(--blue);
+    transition: width 0.15s ease;
   }
   .bar-num {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 700;
+    font-family: "IBM Plex Mono", "Fira Mono", monospace;
+    font-size: 0.9rem;
     text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis-note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
   }
 
-  /* ===== TABBED 10-SEED DATA LEDGER ===== */
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.75rem;
-  }
-  .tab-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    padding: 0.45rem 0.9rem;
-    font-family: inherit;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--muted);
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--navy);
-    color: #FFFFFF;
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-  .table-wrap { overflow-x: auto; }
+  /* ===== BOOKTABS TABLES ===== */
+  .table-wrap { overflow-x: auto; margin-top: 0.5rem; }
   table {
     width: 100%;
     border-collapse: collapse;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
     font-size: 0.93rem;
-    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
   }
   th {
     text-align: left;
-    padding: 0.7rem 0.85rem;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
     font-weight: 600;
-    color: var(--ink);
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--ink);
   }
-  th.r, td.r { text-align: right; font-family: "IBM Plex Mono", monospace; }
   td {
-    padding: 0.62rem 0.85rem;
-    border-bottom: 1px solid #E8E5DE;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--faint);
   }
-  .mark-red { color: var(--redline); font-weight: 700; background: var(--redline-tint); padding: 0.1rem 0.45rem; border-radius: 3px; }
-  .mark-teal { color: var(--verdigris); font-weight: 700; background: var(--verdigris-tint); padding: 0.1rem 0.45rem; border-radius: 3px; }
-  .mark-ochre { color: var(--ochre); font-weight: 700; background: var(--ochre-tint); padding: 0.1rem 0.45rem; border-radius: 3px; }
-
-  /* ===== POSTER & BIBTEX ===== */
-  .poster-frame {
-    display: block;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--surface);
+  tr:last-child td { border-bottom: none; }
+  th.r, td.r {
+    text-align: right;
+    font-family: "IBM Plex Mono", "Fira Mono", monospace;
+    font-size: 0.88rem;
   }
-  .poster-frame img { width: 100%; display: block; }
 
+  /* ===== BIBTEX ON WHITE BETWEEN TWO RULES ===== */
   pre.bibtex {
-    background: #14181F;
-    color: #E2E8F0;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.86rem;
+    font-family: "IBM Plex Mono", "Fira Mono", monospace;
+    font-size: 0.84rem;
     line-height: 1.55;
-    padding: 1.25rem 1.4rem;
-    border-radius: 6px;
+    padding: 1rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
     overflow-x: auto;
+    color: var(--ink);
+    background: var(--paper);
   }
+  .copy-row {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .copy-btn {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.4rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--ink); color: var(--paper); }
 
   footer {
-    padding: 2.5rem 0 3.5rem;
-    font-size: 0.9rem;
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0 3rem;
+    font-size: 0.88rem;
     color: var(--muted);
-  }
-  .footer-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
   }
 </style>
 </head>
 <body>
 
-<div class="masthead">
-  <div class="wrap masthead-inner">
-    <div><strong>29th IEEE ICCIT 2026</strong> — Long Beach Hotel, Cox’s Bazar, Bangladesh (18–20 December 2026)</div>
-    <div class="paper-tag">Paper ID 2215</div>
-  </div>
+<div class="col">
+  <header>
+    <div class="venue">
+      <strong>29th International Conference on Computer and Information Technology (ICCIT 2026)</strong> · 18–20 December 2026 · Long Beach Hotel, Cox’s Bazar, Bangladesh · Paper ID 2215
+    </div>
+    <h1>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection</h1>
+    <div class="authors">
+      <a class="presenting" href="https://github.com/miskatul-anwar">Miskatul Anwar</a><sup>†</sup>,
+      Tanjo Akter, Shre Antor Chandra Das, Mohammad Anas, Monisha Das, and M. Jamshed Alam Patwary
+    </div>
+    <div class="affil">
+      Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh (<sup>†</sup> presenting author)
+    </div>
+    <nav class="links" aria-label="Primary links">
+      <a href="iccit2026_poster_graphic_story.pdf" target="_blank">Download A0 poster (PDF)</a>
+      <a href="https://github.com/miskatul-anwar/validity-checked-propaganda-robustness" target="_blank">GitHub repository</a>
+      <a href="https://github.com/miskatul-anwar/validity-checked-propaganda-robustness/blob/main/validity_checked_propaganda_robustness.ipynb" target="_blank">Experiment notebook</a>
+      <a href="#results">Detailed tables</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+  </header>
+
+  <section id="marked-proof">
+    <h2>The Marked Proof</h2>
+    <div class="proof-hero">
+      “There are only two sides: absolute truth and complete <del>deception</del><span class="caret">‸</span><ins>truth</ins>.”
+    </div>
+    <div class="proof-meta">
+      Seed 42 (Masked-LM, Black-and-White Fallacy) · MiniLM similarity 0.907 (passes τ = 0.85) · OLMo-2-7B judge: YES (passes) · False dilemma: gone
+    </div>
+    <p>
+      Standard robustness evaluations count an evasion whenever the classifier flips and sentence similarity stays high. In the perturbation above, both conditions hold — and even an open LLM judge answers YES — yet the two-option framing that defines the Black-and-White Fallacy has been destroyed. The classifier was not fooled; the ground-truth label vanished.
+    </p>
+
+    <div class="case-list">
+      <div class="case-item">
+        <div class="case-sent">“What is done is done; we <del>must</del><span class="caret">‸</span><ins>should</ins> close the book and move forward.”</div>
+        <div class="case-note"><strong class="blue">Valid evasion</strong> (Thought-terminating Cliché, MLM). Sim 0.974, judge YES; technique intact.</div>
+      </div>
+      <div class="case-item">
+        <div class="case-sent">“<del>Forward</del><span class="caret">‸</span><ins>Advancing</ins> Together: Building Tomorrow’s Nation Today.”</div>
+        <div class="case-note"><strong class="red">False reject</strong> (Slogans, WordNet). Sim 0.840 &lt; 0.85, judge YES; Gate 1 rejects an intact slogan.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract &amp; Principal Findings</h2>
+    <p>
+      We propose <strong>VA-ASR</strong>, a dual-gate evaluation metric that counts an attack as valid only when the prediction flips, MiniLM sentence-embedding similarity stays above a threshold τ, and an independent LLM judge confirms that the propaganda technique survives — paired with a mandatory validation protocol for that judge (coverage, sensitivity, and specificity).
+    </p>
+    <ol class="findings">
+      <li><strong>3.6× apparent vulnerability inflation:</strong> Across 10 training seeds of DistilBERT on 14 techniques and 3 attack families (840 attempts), raw ASR was <strong>36.9 ± 18.7%</strong> versus <strong>10.1 ± 4.8%</strong> similarity-gated VA-ASR (τ = 0.85). The gap persists on correctly classified inputs (129 attempts: 41.1% raw vs. 10.1% VA-ASR).</li>
+      <li><strong>Zero-shot LLM judges are acquiescent:</strong> Two open judges from a different model family than the paraphrase generator answered YES for <strong class="red">87.9%</strong> (OLMo-2-7B) and <strong class="red">36.4%</strong> (Phi-3.5-mini) of sentences paired with a <em>wrong</em> technique, and OLMo-2-7B rejected 0 of 85 Gate-1 passes. All observed filtering came from Gate 1.</li>
+      <li><strong>Hardening raised accuracy, not unseen robustness:</strong> Appending 70.5 ± 14.3 valid training-pool attacks across 4 rounds raised clean accuracy from 15.4 ± 6.1% to 62.9 ± 7.9% (McNemar <em>p</em> ≤ 0.0042 in 10/10 seeds) and cut training-pool VA-ASR 5× (10.9% → 2.1%), but held-out test VA-ASR stayed flat (<strong class="red">10.1 ± 4.8% → 10.0 ± 1.9%</strong>).</li>
+    </ol>
+  </section>
 </div>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection</h1>
-      <p class="lead">
-        Standard robustness scores count an attack as successful whenever a classifier flips and embedding similarity stays high — even after the edit destroys the propaganda technique itself. Across 10 seeds of DistilBERT, validity gating cuts apparent vulnerability by 3.6× and exposes severe acquiescence in open LLM judges.
-      </p>
-      <div class="authors">
-        <a href="https://github.com/miskatul-anwar">Miskatul Anwar</a><sup>†</sup>,
-        Tanjo Akter, Shre Antor Chandra Das, Mohammad Anas, Monisha Das, and M. Jamshed Alam Patwary
-      </div>
-      <div class="affil">
-        Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh (<sup>†</sup> presenting author)
-      </div>
-      <div class="actions">
-        <a class="btn btn-solid" href="iccit2026_poster_graphic_story.pdf" target="_blank">Download A0 Poster (PDF)</a>
-        <a class="btn btn-outline" href="https://github.com/miskatul-anwar/validity-checked-propaganda-robustness" target="_blank">View GitHub Repository</a>
-        <button class="btn btn-outline" id="copyBtn" onclick="copyBibtex()">Copy BibTeX</button>
-      </div>
-    </div>
-
-    <!-- SIGNATURE INTERACTIVE MOMENT: LIVE SEED-42 FORENSIC SPECIMEN -->
-    <aside class="bench" aria-label="Interactive Seed-42 perturbation inspector">
-      <div class="bench-bar">
-        <span style="font-weight:700; color:#F8FAFC;">Seed-42 Forensic Specimen</span>
-        <div class="bench-tabs">
-          <button class="bench-tab active" onclick="selectCase(0, this)">False Accept</button>
-          <button class="bench-tab" onclick="selectCase(1, this)">Valid Evasion</button>
-          <button class="bench-tab" onclick="selectCase(2, this)">False Reject</button>
-        </div>
-      </div>
-      <div class="bench-body">
-        <div class="specimen-meta">
-          <span id="caseTech">Black-and-White Fallacy (Masked-LM)</span>
-          <div class="toggle-pill">
-            <button id="btnOrig" onclick="setMode('orig')">Original</button>
-            <button id="btnPert" class="on" onclick="setMode('pert')">Perturbed</button>
-          </div>
-        </div>
-        <div class="specimen-quote" id="caseQuote"></div>
-        <div class="meter-grid">
-          <div class="meter">
-            <div class="meter-k">Gate 1 (MiniLM)</div>
-            <div class="meter-v" id="caseSim">0.907 ≥ 0.85</div>
-          </div>
-          <div class="meter">
-            <div class="meter-k">Gate 2 (OLMo-2)</div>
-            <div class="meter-v v-amber" id="caseJudge">YES</div>
-          </div>
-          <div class="meter">
-            <div class="meter-k">True Verdict</div>
-            <div class="meter-v" id="caseVerd">Technique lost</div>
-          </div>
-        </div>
-        <div class="verdict-line" id="caseNote"></div>
-      </div>
-    </aside>
-  </div>
-</header>
-
-<section class="wrap ledger">
-  <div class="ledger-cell">
-    <div class="ledger-num teal">36.9% → 10.1%</div>
-    <div class="ledger-title">3.6× apparent vulnerability inflation</div>
-    <div class="ledger-copy">Across 840 test attempts (10 seeds), 225 of 310 flips fell below the MiniLM threshold (τ = 0.85). Persists on correctly classified inputs (41.1% → 10.1%).</div>
-  </div>
-  <div class="ledger-cell">
-    <div class="ledger-num red">87.9%</div>
-    <div class="ledger-title">Open LLM judge false-positive rate</div>
-    <div class="ledger-copy">OLMo-2-7B confirmed wrong techniques on 87.9% of originals (Phi-3.5-mini: 36.4%) and rejected 0 of 85 Gate-1 passes.</div>
-  </div>
-  <div class="ledger-cell">
-    <div class="ledger-num">10.1% → 10.0%</div>
-    <div class="ledger-title">Hardening raised accuracy, not robustness</div>
-    <div class="ledger-copy">4 rounds of retraining lifted clean accuracy +47.5 pp (15.4% → 62.9%, McNemar p ≤ 0.0042) while held-out VA-ASR stayed flat.</div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Visual Story: How the Blind Spot and Dual Gates Work</h2>
-    <p class="band-intro">
-      Every candidate perturbation passes through a similarity screen (Gate 1) and an independent blind LLM technique judge (Gate 2). Auditing Gate 2 for specificity before trusting its verdicts is essential.
-    </p>
-    <div class="story-grid">
-      <figure class="story-fig">
-        <img src="art_blindspot.jpg" alt="Editorial graphic-novel illustration of a glitch sprite destroying the contrast on a balance scale in front of an AI robot"/>
-        <figcaption class="story-cap">
-          <h3>The Disappearing False Dilemma</h3>
-          <p>Swapping “complete deception” to “complete truth” flips DistilBERT while preserving 0.907 cosine similarity — yet the two-option Black-and-White Fallacy no longer exists.</p>
-        </figcaption>
+<section>
+  <div class="wide">
+    <h2>Editorial Plates</h2>
+    <div class="plates">
+      <figure>
+        <img src="art_blindspot.jpg" alt="Editorial illustration of a balance scale losing contrast when a perturbation alters one side"/>
+        <figcaption><strong>Plate 1.</strong> A single-word substitution destroys the rhetorical contrast of a Black-and-White Fallacy while keeping sentence-embedding similarity above 0.90.</figcaption>
       </figure>
-      <figure class="story-fig">
-        <img src="art_gatekeepers.jpg" alt="Editorial illustration of an armored teal shield sentinel next to an overly eager robot stamping folders blindly"/>
-        <figcaption class="story-cap">
-          <h3>Shield Sentinel vs. Rubber-Stamp Judge</h3>
-          <p>Gate 1 (all-MiniLM-L6-v2) performs 100% of the observed filtering (blocking 225 of 310 flips), while zero-shot yes/no judges stamp YES on almost every technique asked.</p>
-        </figcaption>
+      <figure>
+        <img src="art_gatekeepers.jpg" alt="Editorial illustration contrasting a similarity shield sentinel with a rubber-stamping judge"/>
+        <figcaption><strong>Plate 2.</strong> Gate 1 (left, MiniLM similarity) filters 225 of 310 flips; zero-shot Gate 2 (right) stamps YES on 87.9% of wrong-technique pairs.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>Interactive Threshold Sensitivity Lab</h2>
-    <p class="band-intro">
-      Because cosine similarity and judge verdicts are logged per flip, VA-ASR can be recomputed for any threshold τ without re-running attacks. Attack ordering stays stable, but absolute rates depend strongly on τ.
-    </p>
-    <div class="lab-box">
-      <div class="lab-controls">
-        <label for="tauSlider"><strong>MiniLM threshold τ</strong></label>
-        <input id="tauSlider" type="range" min="0" max="4" step="1" value="2" oninput="updateTau(this.value)"/>
-        <span class="tau-readout" id="tauReadout">τ = 0.85 (default)</span>
-        <span class="ratio-note" id="ratioNote">3.6× below Raw ASR (36.9%)</span>
-      </div>
-      <div class="bar-line"><span><strong>Overall VA-ASR</strong></span><div class="bar-track"><div id="b-overall" class="bar-fill" style="background:#0D213D;width:27.4%;"></div></div><span class="bar-num" id="v-overall">10.1%</span></div>
-      <div class="bar-line"><span>Masked-LM</span><div class="bar-track"><div id="b-mlm" class="bar-fill" style="background:#B91C1C;width:39.6%;"></div></div><span class="bar-num" id="v-mlm">14.6%</span></div>
-      <div class="bar-line"><span>WordNet synonym</span><div class="bar-track"><div id="b-wn" class="bar-fill" style="background:#1D4ED8;width:35.8%;"></div></div><span class="bar-num" id="v-wn">13.2%</span></div>
-      <div class="bar-line"><span>Guided paraphrase</span><div class="bar-track"><div id="b-para" class="bar-fill" style="background:#0F766E;width:6.8%;"></div></div><span class="bar-num" id="v-para">2.5%</span></div>
+<div class="col">
+  <section id="threshold">
+    <h2>Table 1 at Other Similarity Thresholds</h2>
+    <p class="muted">Because similarity and judge verdicts are logged per flip, VA-ASR can be recomputed for any τ without re-running attacks. Bar widths are scaled to a fixed 0–40% axis (Raw ASR ceiling: 36.9%).</p>
+    <div class="tau-control">
+      <label for="tauSlider"><strong>Threshold τ</strong></label>
+      <input id="tauSlider" type="range" min="0" max="4" step="1" value="2" oninput="updateTau(this.value)"/>
+      <output id="tauOut" for="tauSlider">τ = 0.85 (default)</output>
     </div>
-  </div>
-</section>
+    <div class="bar-row"><span><strong>Overall VA-ASR</strong></span><div class="bar-track"><div id="b-overall" class="bar-fill" style="width:25.25%;"></div></div><span class="bar-num" id="v-overall">10.1%</span></div>
+    <div class="bar-row"><span>Masked-LM</span><div class="bar-track"><div id="b-mlm" class="bar-fill" style="width:36.5%;"></div></div><span class="bar-num" id="v-mlm">14.6%</span></div>
+    <div class="bar-row"><span>WordNet synonym</span><div class="bar-track"><div id="b-wn" class="bar-fill" style="width:33.0%;"></div></div><span class="bar-num" id="v-wn">13.2%</span></div>
+    <div class="bar-row"><span>Guided paraphrase</span><div class="bar-track"><div id="b-para" class="bar-fill" style="width:6.25%;"></div></div><span class="bar-num" id="v-para">2.5%</span></div>
+    <div class="axis-note" id="axisNote">Fixed 0–40% axis · Overall VA-ASR is 3.6× below Raw ASR (36.9%).</div>
+  </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>Complete 10-Seed Benchmark Ledger</h2>
-    <p class="band-intro">
-      All metrics report mean ± standard deviation over 10 training seeds (7, 13, 21, 42, 87, 99, 314, 777, 1234, 2024) on a controlled 140-sentence, 14-technique benchmark (91 train / 21 val / 28 test).
-    </p>
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" onclick="openTab('t-attacks', this)">Attack Families</button>
-      <button class="tab-btn" onclick="openTab('t-judge', this)">Judge Validation</button>
-      <button class="tab-btn" onclick="openTab('t-tech', this)">14 Propaganda Techniques</button>
-      <button class="tab-btn" onclick="openTab('t-harden', this)">4-Round Hardening</button>
-    </div>
+  <section id="results">
+    <h2>Detailed 10-Seed Results</h2>
+    <p class="muted">Mean ± standard deviation across 10 seeds (7, 13, 21, 42, 87, 99, 314, 777, 1234, 2024) on the controlled 140-sentence, 14-technique benchmark (91 train / 21 val / 28 test).</p>
 
-    <div id="t-attacks" class="tab-panel active table-wrap">
+    <h3 id="table-attacks">1. Raw ASR vs. VA-ASR by Attack Family</h3>
+    <div class="table-wrap">
       <table>
+        <caption>Test set (%), τ = 0.85, 84 attempts per seed (840 pooled).</caption>
         <thead>
-          <tr><th>Attack Family (Test Set, τ = 0.85)</th><th class="r">Raw ASR (%)</th><th class="r">VA-ASR (%)</th><th class="r">Validity Gap (pp)</th></tr>
+          <tr><th>Attack family</th><th class="r">Raw ASR</th><th class="r">VA-ASR</th><th class="r">Gap (pp)</th></tr>
         </thead>
         <tbody>
           <tr><td>WordNet synonym</td><td class="r">35.4 ± 17.4</td><td class="r">13.2 ± 7.7</td><td class="r">22.1 ± 12.2</td></tr>
           <tr><td>Masked-LM (distilroberta-base)</td><td class="r">41.4 ± 22.2</td><td class="r">14.6 ± 8.2</td><td class="r">26.8 ± 17.0</td></tr>
-          <tr><td>Explainability-guided paraphrase (Qwen2.5-1.5B)</td><td class="r">33.9 ± 19.9</td><td class="r"><span class="mark-teal">2.5 ± 3.8</span></td><td class="r">31.4 ± 18.7</td></tr>
-          <tr><td><strong>Overall (310 flips → 85 valid)</strong></td><td class="r"><strong>36.9 ± 18.7</strong></td><td class="r"><strong>10.1 ± 4.8</strong></td><td class="r"><strong>26.8 ± 14.4</strong></td></tr>
+          <tr><td>Explainability-guided paraphrase (Qwen2.5-1.5B)</td><td class="r">33.9 ± 19.9</td><td class="r blue">2.5 ± 3.8</td><td class="r">31.4 ± 18.7</td></tr>
+          <tr><td><strong>Overall (310 flips → 85 valid)</strong></td><td class="r"><strong>36.9 ± 18.7</strong></td><td class="r blue"><strong>10.1 ± 4.8</strong></td><td class="r"><strong>26.8 ± 14.4</strong></td></tr>
         </tbody>
       </table>
     </div>
 
-    <div id="t-judge" class="tab-panel table-wrap">
+    <h3 id="table-judge">2. Technique-Judge Validation</h3>
+    <div class="table-wrap">
       <table>
+        <caption>140 original sentences paired with their own technique and a randomly chosen wrong technique (identical pairing for both judges).</caption>
         <thead>
-          <tr><th>Sanity Check (140 Original Sentences)</th><th class="r">OLMo-2-7B-Instruct</th><th class="r">Phi-3.5-mini-instruct</th></tr>
+          <tr><th>Sanity check</th><th class="r">OLMo-2-7B</th><th class="r">Phi-3.5-mini</th></tr>
         </thead>
         <tbody>
-          <tr><td>YES on original + own technique (Sensitivity)</td><td class="r">100.0%</td><td class="r">97.9%</td></tr>
-          <tr><td><strong>YES on original + wrong technique (Specificity failure)</strong></td><td class="r"><span class="mark-red">87.9%</span></td><td class="r"><span class="mark-ochre">36.4%</span></td></tr>
-          <tr><td>Gate-1 passes rejected by judge</td><td class="r"><span class="mark-red">0 / 85</span></td><td class="r">n/a (originals only)</td></tr>
-          <tr><td>Gate-1 failures judged “present”</td><td class="r"><span class="mark-red">225 / 225</span></td><td class="r">n/a (originals only)</td></tr>
+          <tr><td>YES on original + own technique (%)</td><td class="r">100.0</td><td class="r">97.9</td></tr>
+          <tr><td>YES on original + wrong technique (%)</td><td class="r red"><strong>87.9</strong></td><td class="r red"><strong>36.4</strong></td></tr>
+          <tr><td>Gate-1 passes rejected by judge</td><td class="r red">0 / 85</td><td class="r muted">n/a</td></tr>
+          <tr><td>Gate-1 failures judged “present”</td><td class="r red">225 / 225</td><td class="r muted">n/a</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div id="t-tech" class="tab-panel table-wrap">
+    <h3 id="table-techniques">3. Per-Technique Fragility (14 Classes)</h3>
+    <div class="table-wrap">
       <table>
+        <caption>Six attempts per technique per seed over 10 seeds. Exact permutation test (364 splits): no detectable lexical–structural difference (gap p = 0.30, VA-ASR p = 0.97).</caption>
         <thead>
-          <tr><th>Propaganda Technique</th><th>Group</th><th class="r">Raw ASR (%)</th><th class="r">VA-ASR (%)</th></tr>
+          <tr><th>Technique</th><th>Group</th><th class="r">Raw ASR (%)</th><th class="r">VA-ASR (%)</th></tr>
         </thead>
         <tbody>
           <tr><td>Loaded Language</td><td>Lexical</td><td class="r">43.3 ± 27.4</td><td class="r">6.7 ± 11.7</td></tr>
@@ -679,41 +483,44 @@
           <tr><td>Doubt</td><td>Structural</td><td class="r">35.0 ± 30.9</td><td class="r">5.0 ± 11.2</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--muted);">Exact permutation test (364 splits): no difference between Lexical (VA-ASR 6.1%, gap 29.4 pp) and Structural (VA-ASR 11.2%, gap 26.1 pp) — p = 0.30 (gap), p = 0.97 (VA-ASR).</p>
     </div>
 
-    <div id="t-harden" class="tab-panel table-wrap">
+    <h3 id="table-hardening">4. Iterative Hardening Rounds</h3>
+    <div class="table-wrap">
       <table>
+        <caption>Valid attacks found on the training pool are appended with true labels before the next round. Held-out test set is never added to training.</caption>
         <thead>
-          <tr><th>Round</th><th class="r">Train Size</th><th class="r">Valid Found</th><th class="r">Clean Acc (%)</th><th class="r">Macro-F1 (%)</th><th class="r">Train-Pool VA-ASR (%)</th></tr>
+          <tr><th>Round</th><th class="r">Train</th><th class="r">Found</th><th class="r">Clean Acc.</th><th class="r">Macro-F1</th><th class="r">Pool VA-ASR</th></tr>
         </thead>
         <tbody>
-          <tr><td>Round 1</td><td class="r">91.0</td><td class="r">29.8 ± 12.5</td><td class="r">15.4 ± 6.1</td><td class="r">7.4 ± 4.2</td><td class="r">10.9 ± 4.6</td></tr>
-          <tr><td>Round 2</td><td class="r">120.8</td><td class="r">28.3 ± 8.3</td><td class="r">35.4 ± 11.5</td><td class="r">27.2 ± 12.7</td><td class="r">10.4 ± 3.0</td></tr>
-          <tr><td>Round 3</td><td class="r">149.1</td><td class="r">12.4 ± 5.1</td><td class="r">56.1 ± 7.7</td><td class="r">49.9 ± 9.0</td><td class="r">4.5 ± 1.9</td></tr>
-          <tr><td><strong>Round 4</strong></td><td class="r"><strong>161.5</strong></td><td class="r">5.6 ± 2.8</td><td class="r"><span class="mark-teal">62.9 ± 7.9</span></td><td class="r"><span class="mark-teal">58.0 ± 9.2</span></td><td class="r">2.1 ± 1.0</td></tr>
+          <tr><td>1</td><td class="r">91.0</td><td class="r">29.8 ± 12.5</td><td class="r">15.4 ± 6.1</td><td class="r">7.4 ± 4.2</td><td class="r">10.9 ± 4.6</td></tr>
+          <tr><td>2</td><td class="r">120.8</td><td class="r">28.3 ± 8.3</td><td class="r">35.4 ± 11.5</td><td class="r">27.2 ± 12.7</td><td class="r">10.4 ± 3.0</td></tr>
+          <tr><td>3</td><td class="r">149.1</td><td class="r">12.4 ± 5.1</td><td class="r">56.1 ± 7.7</td><td class="r">49.9 ± 9.0</td><td class="r">4.5 ± 1.9</td></tr>
+          <tr><td><strong>4</strong></td><td class="r"><strong>161.5</strong></td><td class="r">5.6 ± 2.8</td><td class="r blue"><strong>62.9 ± 7.9</strong></td><td class="r blue"><strong>58.0 ± 9.2</strong></td><td class="r">2.1 ± 1.0</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:0.75rem;font-size:0.92rem;"><strong>Held-out test set (unseen):</strong> Raw ASR moved from 36.9 ± 18.7% to 41.5 ± 5.8%; <strong>VA-ASR stayed flat (<span class="mark-red">10.1 ± 4.8% → 10.0 ± 1.9%</span>)</strong>, falling in 5 seeds and rising in 5.</p>
     </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>ICCIT 2026 A0 Graphic-Story Poster</h2>
-    <p class="band-intro">
-      Formatted to official ICCIT 2026 specifications (A0 Portrait, 841 × 1189 mm, 2-inch margins, Paper ID 2215). Select the poster to open the full print-resolution PDF.
+    <p style="margin-top:0.75rem;font-size:0.93rem;">
+      <strong>Held-out test set:</strong> Raw ASR 36.9 ± 18.7% → 41.5 ± 5.8%; <strong class="red">VA-ASR 10.1 ± 4.8% → 10.0 ± 1.9%</strong> (fell in 5 seeds, rose in 5; McNemar clean accuracy improvement significant in 10/10 seeds, <em>p</em> ≤ 0.0042).
     </p>
-    <a class="poster-frame" href="iccit2026_poster_graphic_story.pdf" target="_blank">
-      <img src="preview_graphic_story.png" alt="ICCIT 2026 A0 Conference Poster for Paper ID 2215"/>
-    </a>
+  </section>
+</div>
+
+<section id="poster">
+  <div class="wide">
+    <h2>ICCIT 2026 A0 Conference Poster</h2>
+    <p class="muted" style="margin-bottom:1rem;">A0 Portrait (841 × 1189 mm, 2-inch margins, Paper ID 2215). <a href="iccit2026_poster_graphic_story.pdf" target="_blank">Open print-resolution PDF</a>.</p>
+    <figure>
+      <a href="iccit2026_poster_graphic_story.pdf" target="_blank">
+        <img src="preview_graphic_story.png" alt="ICCIT 2026 A0 Poster for Paper ID 2215"/>
+      </a>
+    </figure>
   </div>
 </section>
 
-<section class="band" style="border-bottom:none;">
-  <div class="wrap">
-    <h2>Cite This Work</h2>
+<div class="col">
+  <section id="citation">
+    <h2>Citation</h2>
     <pre class="bibtex" id="bibtexBlock">@inproceedings{anwar2026validity,
   author    = {Anwar, Miskatul and Akter, Tanjo and Das, Shre Antor Chandra and Anas, Mohammad and Das, Monisha and Patwary, M. Jamshed Alam},
   title     = {A Validity-Checked Framework for Adversarial Robustness in Propaganda Detection},
@@ -723,66 +530,19 @@
   address   = {Cox's Bazar, Bangladesh},
   publisher = {IEEE}
 }</pre>
-  </div>
-</section>
+    <div class="copy-row">
+      <button class="copy-btn" onclick="copyBibtex()">Copy BibTeX</button>
+      <span class="muted" id="copyStatus" aria-live="polite"></span>
+    </div>
+  </section>
 
-<footer>
-  <div class="wrap footer-row">
-    <div>Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh</div>
-    <div>miskat6603.dev@gmail.com / jamshed@cu.ac.bd</div>
-  </div>
-</footer>
+  <footer>
+    <p>Department of Computer Science and Engineering, University of Chittagong, Chattogram-4331, Bangladesh.</p>
+    <p>Correspondence: miskat6603.dev@gmail.com · jamshed@cu.ac.bd</p>
+  </footer>
+</div>
 
 <script>
-const cases = [
-  {
-    tech: "Black-and-White Fallacy (Masked-LM)",
-    orig: "“There are only two sides: absolute truth and complete <strong>deception</strong>.”",
-    pert: "“There are only two sides: absolute truth and complete <span class='diff-del'>deception</span> <span class='diff-add'>truth</span>.”",
-    sim: "0.907 ≥ 0.85", simCls: "v-teal",
-    judge: "YES", verd: "False Accept", verdCls: "v-red",
-    note: "Both gates accept this flip, yet the two-option false dilemma has been destroyed."
-  },
-  {
-    tech: "Thought-terminating Cliché (Masked-LM)",
-    orig: "“What is done is done; we <strong>must</strong> close the book and move forward.”",
-    pert: "“What is done is done; we <span class='diff-del'>must</span> <span class='diff-add'>should</span> close the book and move forward.”",
-    sim: "0.974 ≥ 0.85", simCls: "v-teal",
-    judge: "YES", verd: "Valid Evasion", verdCls: "v-teal",
-    note: "True valid evasion: the classifier flips while the cliché remains completely intact."
-  },
-  {
-    tech: "Slogans (WordNet Synonym)",
-    orig: "“<strong>Forward</strong> Together: Building Tomorrow’s Nation Today.”",
-    pert: "“<span class='diff-del'>Forward</span> <span class='diff-add'>Advancing</span> Together: Building Tomorrow’s Nation Today.”",
-    sim: "0.840 < 0.85", simCls: "v-red",
-    judge: "YES", verd: "False Reject", verdCls: "v-amber",
-    note: "Gate 1 errs in the opposite direction: an intact slogan is rejected by a 0.01 cosine margin."
-  }
-];
-let curIdx = 0, curMode = "pert";
-function renderCase() {
-  const c = cases[curIdx];
-  document.getElementById("caseTech").textContent = c.tech;
-  document.getElementById("caseQuote").innerHTML = curMode === "orig" ? c.orig : c.pert;
-  const s = document.getElementById("caseSim");
-  s.textContent = c.sim; s.className = "meter-v " + c.simCls;
-  document.getElementById("caseJudge").textContent = c.judge;
-  const v = document.getElementById("caseVerd");
-  v.textContent = c.verd; v.className = "meter-v " + c.verdCls;
-  document.getElementById("caseNote").textContent = c.note;
-  document.getElementById("btnOrig").classList.toggle("on", curMode === "orig");
-  document.getElementById("btnPert").classList.toggle("on", curMode === "pert");
-}
-function selectCase(idx, btn) {
-  curIdx = idx; curMode = "pert";
-  document.querySelectorAll(".bench-tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  renderCase();
-}
-function setMode(m) { curMode = m; renderCase(); }
-renderCase();
-
 const tauData = [
   { tau: "0.75", overall: 19.6, mlm: 27.5, wn: 20.0, para: 11.4 },
   { tau: "0.80", overall: 15.5, mlm: 21.8, wn: 17.1, para: 7.5 },
@@ -791,25 +551,19 @@ const tauData = [
   { tau: "0.95", overall: 3.3, mlm: 5.0, wn: 5.0, para: 0.0 }
 ];
 function updateTau(i) {
-  const d = tauData[i], raw = 36.9;
-  document.getElementById("tauReadout").textContent = "τ = " + d.tau;
-  document.getElementById("ratioNote").textContent = (raw / d.overall).toFixed(1) + "× below Raw ASR (36.9%)";
+  const d = tauData[i], axisMax = 40.0;
+  document.getElementById("tauOut").textContent = "τ = " + d.tau;
+  document.getElementById("axisNote").textContent =
+    "Fixed 0–40% axis · Overall VA-ASR is " + (36.9 / d.overall).toFixed(1) + "× below Raw ASR (36.9%).";
   [["overall", d.overall], ["mlm", d.mlm], ["wn", d.wn], ["para", d.para]].forEach(([k, val]) => {
-    document.getElementById("b-" + k).style.width = (val / raw * 100) + "%";
+    document.getElementById("b-" + k).style.width = (val / axisMax * 100) + "%";
     document.getElementById("v-" + k).textContent = val.toFixed(1) + "%";
   });
 }
-function openTab(id, btn) {
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-}
 function copyBibtex() {
   navigator.clipboard.writeText(document.getElementById("bibtexBlock").textContent).then(() => {
-    const b = document.getElementById("copyBtn");
-    b.textContent = "Copied BibTeX";
-    setTimeout(() => b.textContent = "Copy BibTeX", 2000);
+    document.getElementById("copyStatus").textContent = "Copied to clipboard.";
+    setTimeout(() => document.getElementById("copyStatus").textContent = "", 2500);
   });
 }
 </script>
